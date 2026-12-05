@@ -3,49 +3,457 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Une page d'accueil simple.">
-    <title>Accueil</title>
+    <meta name="description" content="La Table d'Épicure, une cuisine de saison généreuse au cœur de Lyon. Découvrez notre carte et réservez votre table.">
+    <title>La Table d'Épicure — Restaurant à Lyon</title>
     <style>
+      :root {
+        color-scheme: light;
+        --ink: #26352c;
+        --muted: #68746a;
+        --cream: #faf8f2;
+        --paper: #fffefa;
+        --green: #364d3d;
+        --gold: #c28b49;
+      }
+
       * {
         box-sizing: border-box;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
-        min-height: 100vh;
         margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 1.5rem;
-        background: #f4f6f8;
-        color: #1f2937;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .site-header {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.4rem clamp(1.25rem, 7vw, 6rem);
+        color: white;
+      }
+
+      .brand {
+        font-size: 1.2rem;
+        font-weight: bold;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+      }
+
+      .brand span {
+        display: block;
+        margin-top: 0.2rem;
+        color: #ead4ae;
         font-family: system-ui, sans-serif;
+        font-size: 0.58rem;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(1rem, 3vw, 2.5rem);
+        font-family: system-ui, sans-serif;
+        font-size: 0.86rem;
+      }
+
+      nav a {
+        text-decoration: none;
+      }
+
+      nav a:hover {
+        color: #ead4ae;
+      }
+
+      .nav-reserve {
+        border: 1px solid rgb(255 255 255 / 70%);
+        padding: 0.7rem 1rem;
+      }
+
+      .hero {
+        display: grid;
+        min-height: 650px;
+        min-height: min(760px, 94vh);
+        place-items: center;
+        padding: 8rem 1.5rem 5rem;
+        background:
+          linear-gradient(90deg, rgb(20 30 23 / 66%), rgb(20 30 23 / 22%)),
+          url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2200&q=85") center 55% / cover;
+        color: white;
         text-align: center;
       }
 
-      main {
-        max-width: 36rem;
-        padding: 3rem 2rem;
-        background: white;
-        border-radius: 1rem;
-        box-shadow: 0 1rem 2.5rem rgb(15 23 42 / 8%);
+      .hero-content {
+        max-width: 760px;
+      }
+
+      .eyebrow {
+        margin: 0 0 1.15rem;
+        color: var(--gold);
+        font-family: system-ui, sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+      }
+
+      .hero .eyebrow {
+        color: #f0c98e;
       }
 
       h1 {
-        margin: 0 0 1rem;
-        font-size: clamp(2rem, 6vw, 3rem);
+        margin: 0;
+        font-size: clamp(3rem, 8vw, 6.5rem);
+        font-weight: 400;
+        line-height: 0.98;
       }
 
-      p {
+      .hero-copy {
+        max-width: 540px;
+        margin: 1.5rem auto 2rem;
+        color: rgb(255 255 255 / 88%);
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        line-height: 1.7;
+      }
+
+      .button {
+        display: inline-block;
+        border: 1px solid var(--gold);
+        background: var(--gold);
+        color: white;
+        font-family: system-ui, sans-serif;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.95rem 1.5rem;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: background 160ms ease, color 160ms ease;
+      }
+
+      .button:hover {
+        background: transparent;
+        color: white;
+      }
+
+      section {
+        padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 7vw, 6rem);
+      }
+
+      .intro {
+        max-width: 760px;
+        margin: auto;
+        text-align: center;
+      }
+
+      .intro h2,
+      .menu-heading h2,
+      .visit h2 {
         margin: 0;
-        color: #526071;
+        font-size: clamp(2.2rem, 5vw, 3.8rem);
+        font-weight: 400;
+      }
+
+      .intro > p:last-child {
+        margin: 1.25rem auto 0;
+        color: var(--muted);
+        font-size: 1.08rem;
+        line-height: 1.8;
+      }
+
+      .menu {
+        background: var(--paper);
+      }
+
+      .menu-heading {
+        margin-bottom: 2.5rem;
+        text-align: center;
+      }
+
+      .menu-grid {
+        display: grid;
+        max-width: 1180px;
+        margin: auto;
+        gap: 1.5rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .dish {
+        overflow: hidden;
+        background: var(--cream);
+      }
+
+      .dish img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+
+      .dish-copy {
+        padding: 1.35rem 1.4rem 1.5rem;
+      }
+
+      .dish-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .dish h3 {
+        margin: 0;
+        font-size: 1.28rem;
+        font-weight: 400;
+      }
+
+      .price {
+        color: var(--green);
+        font-family: system-ui, sans-serif;
+        font-size: 0.9rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .dish-copy p {
+        margin: 0.65rem 0 0;
+        color: var(--muted);
+        font-size: 0.94rem;
         line-height: 1.6;
+      }
+
+      .visit {
+        display: grid;
+        align-items: center;
+        gap: 3rem;
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+
+      .visit img {
+        display: block;
+        width: 100%;
+        min-height: 320px;
+        object-fit: cover;
+      }
+
+      .visit-copy > p:not(.eyebrow) {
+        color: var(--muted);
+        font-size: 1.03rem;
+        line-height: 1.8;
+      }
+
+      .hours {
+        margin: 1.5rem 0;
+        border-top: 1px solid #dedbd1;
+        padding-top: 1rem;
+        color: var(--muted);
+        font-family: system-ui, sans-serif;
+        font-size: 0.9rem;
+        line-height: 1.8;
+      }
+
+      .hours strong {
+        color: var(--ink);
+      }
+
+      .visit .button:hover {
+        color: var(--green);
+      }
+
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        background: var(--green);
+        color: white;
+        padding: 1.5rem clamp(1.25rem, 7vw, 6rem);
+        font-family: system-ui, sans-serif;
+        font-size: 0.82rem;
+      }
+
+      footer p {
+        margin: 0;
+      }
+
+      @media (max-width: 760px) {
+        .site-header {
+          align-items: flex-start;
+        }
+
+        nav {
+          flex-wrap: wrap;
+          justify-content: flex-end;
+          gap: 0.8rem 1rem;
+          font-size: 0.78rem;
+        }
+
+        .nav-reserve {
+          padding: 0.5rem 0.7rem;
+        }
+
+        .menu-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .dish {
+          display: grid;
+          grid-template-columns: 0.9fr 1.1fr;
+        }
+
+        .dish img {
+          height: 100%;
+          aspect-ratio: auto;
+        }
+
+        .visit {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .site-header {
+          padding: 1.1rem;
+        }
+
+        .brand {
+          font-size: 1rem;
+        }
+
+        nav {
+          max-width: 205px;
+        }
+
+        nav a:first-child {
+          display: none;
+        }
+
+        .hero {
+          min-height: 620px;
+          min-height: 90svh;
+        }
+
+        .dish {
+          grid-template-columns: 1fr;
+        }
+
+        .dish img {
+          aspect-ratio: 16 / 9;
+        }
+
+        footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
       }
     </style>
   </head>
   <body>
+    <header class="site-header">
+      <a class="brand" href="#accueil">LA TABLE D'ÉPICURE<span>Lyon · depuis 2012</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#maison">Notre maison</a>
+        <a href="#carte">La carte</a>
+        <a href="#visite">Nous trouver</a>
+        <a class="nav-reserve" href="mailto:bonjour@latabledepicure.fr?subject=R%C3%A9servation">Réserver</a>
+      </nav>
+    </header>
+
     <main>
-      <h1>Bienvenue !</h1>
-      <p>Voici votre nouvelle page d’accueil. Vous pouvez la personnaliser selon vos envies.</p>
+      <section class="hero" id="accueil">
+        <div class="hero-content">
+          <p class="eyebrow">Cuisine de saison · Lyon</p>
+          <h1>Le goût des<br>bons moments.</h1>
+          <p class="hero-copy">Une cuisine sincère, des produits choisis avec soin et le plaisir de se retrouver autour d'une belle table.</p>
+          <a class="button" href="#carte">Découvrir la carte</a>
+        </div>
+      </section>
+
+      <section id="maison">
+        <div class="intro">
+          <p class="eyebrow">Bienvenue chez nous</p>
+          <h2>Une table généreuse,<br>une cuisine vivante.</h2>
+          <p>Au cœur de Lyon, nous faisons la part belle aux saisons et aux producteurs de la région. Ici, les recettes ont le goût du marché, du partage et du fait maison.</p>
+        </div>
+      </section>
+
+      <section class="menu" id="carte">
+        <div class="menu-heading">
+          <p class="eyebrow">À table</p>
+          <h2>Quelques incontournables</h2>
+        </div>
+        <div class="menu-grid">
+          <article class="dish">
+            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=900&q=80" alt="Assiette de légumes de saison colorés" loading="lazy">
+            <div class="dish-copy">
+              <div class="dish-title">
+                <h3>Le marché du jour</h3>
+                <span class="price">18 €</span>
+              </div>
+              <p>Légumes de saison rôtis, herbes fraîches et crème légère aux aromates.</p>
+            </div>
+          </article>
+          <article class="dish">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80" alt="Plat gourmand préparé avec des ingrédients frais" loading="lazy">
+            <div class="dish-copy">
+              <div class="dish-title">
+                <h3>La belle volaille</h3>
+                <span class="price">24 €</span>
+              </div>
+              <p>Volaille fermière, jus réduit, pommes grenailles et légumes du maraîcher.</p>
+            </div>
+          </article>
+          <article class="dish">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80" alt="Dessert glacé servi avec des fruits" loading="lazy">
+            <div class="dish-copy">
+              <div class="dish-title">
+                <h3>Le dessert maison</h3>
+                <span class="price">9 €</span>
+              </div>
+              <p>Douceur du moment, fruits de saison et petite touche de gourmandise.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="visit" id="visite">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Salle accueillante et chaleureuse du restaurant" loading="lazy">
+        <div class="visit-copy">
+          <p class="eyebrow">On vous attend</p>
+          <h2>Votre place est à table.</h2>
+          <p>Pour un déjeuner entre amis, un dîner en amoureux ou une occasion à célébrer, poussez la porte : on s'occupe du reste.</p>
+          <div class="hours">
+            <strong>12 rue des Marronniers, 69002 Lyon</strong><br>
+            Mardi – samedi · 12h–14h et 19h–22h<br>
+            Dimanche & lundi · fermé
+          </div>
+          <a class="button" href="mailto:bonjour@latabledepicure.fr?subject=R%C3%A9servation">Réserver une table</a>
+        </div>
+      </section>
     </main>
+
+    <footer>
+      <p>© 2026 La Table d'Épicure</p>
+      <p>Une cuisine de saison, avec cœur à Lyon.</p>
+    </footer>
   </body>
 </html>
